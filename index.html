@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio de Tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero">
+      <div>
+        <h1>Mi Espacio</h1>
+        <p class="hero__sub">Organizador conectado a la API</p>
+      </div>
+      <div class="counters">
+        <div class="counter-box">
+          <span id="count-pending">0</span>
+          <small>Por hacer</small>
+        </div>
+        <div class="counter-box counter-box--done">
+          <span id="count-done">0</span>
+          <small>Listas</small>
+        </div>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section class="composer">
+      <form id="item-form">
+        <div class="composer__grid">
+          <input
+            type="text"
+            id="title-input"
+            placeholder="¿Qué necesitas hacer o registrar?"
+            maxlength="120"
+            required
+          />
+          <input
+            type="text"
+            id="description-input"
+            placeholder="Nota o detalle breve (opcional)"
+            maxlength="500"
+          />
+          <button type="submit" class="btn btn--accent">Añadir</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <input
+        type="search"
+        id="search-input"
+        class="toolbar__search"
+        placeholder="Buscar por título o nota..."
+      />
+      <div class="toolbar__filters" role="group" aria-label="Filtrar elementos">
+        <button type="button" class="chip chip--active" data-filter="all">Todos</button>
+        <button type="button" class="chip" data-filter="pending">Por hacer</button>
+        <button type="button" class="chip" data-filter="done">Listas</button>
+      </div>
+    </div>
+
+    <main class="board">
+      <section class="column" id="col-pending">
+        <h2 class="column__title">Por hacer</h2>
+        <ul id="pending-list" class="stack"></ul>
+      </section>
+
+      <section class="column" id="col-done">
+        <h2 class="column__title">Completadas</h2>
+        <ul id="done-list" class="stack"></ul>
+      </section>
+    </main>
+
+    <p id="empty-message" class="empty-state" hidden>
+      No hay elementos para mostrar aquí.
+    </p>
+  </div>
+
+  <div id="edit-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card">
+      <h3>Editar elemento</h3>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <label for="edit-title">Título</label>
+        <input type="text" id="edit-title" maxlength="120" required />
+        <label for="edit-description">Descripción</label>
+        <textarea id="edit-description" maxlength="500" rows="3"></textarea>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--outline" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn--accent">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
